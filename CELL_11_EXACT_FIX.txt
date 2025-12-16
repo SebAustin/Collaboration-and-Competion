@@ -1,0 +1,54 @@
+===========================================
+EXACT FIX FOR SOCCER.IPYNB CELL 11
+===========================================
+
+STEP 1: Open Cell 11 in edit mode (click on it)
+
+STEP 2: Find this section (around line 30):
+        num_goalies=num_g_agents,
+        num_strikers=num_s_agents,
+        lr=3e-4,                    ← DELETE THIS LINE
+        gamma=0.99,
+
+STEP 3: Replace the deleted line with THESE TWO LINES:
+        actor_lr=3e-4,
+        critic_lr=1e-3,
+
+STEP 4: While you're editing, also change these values:
+        epsilon=0.2,          → change to: epsilon=0.15,
+        entropy_coef=0.01,    → change to: entropy_coef=0.05,
+        n_epochs=4,           → change to: n_epochs=10,
+
+STEP 5: Scroll down in Cell 11 to around line 80 and find:
+                if (episode + 1) % update_every == 0:
+
+STEP 6: Change it to:
+                if (episode + 1) % 1 == 0:
+
+STEP 7: Save Cell 11 (Shift+Enter or click the Run button)
+
+STEP 8: Run Cell 13 again to start training
+
+===========================================
+COMPLETE UPDATED AGENT SECTION (Copy-Paste if easier)
+===========================================
+
+    agent = MAPPOAgent(
+        goalie_state_size=g_state_size,
+        striker_state_size=s_state_size,
+        goalie_action_size=g_action_size,
+        striker_action_size=s_action_size,
+        num_goalies=num_g_agents,
+        num_strikers=num_s_agents,
+        actor_lr=3e-4,
+        critic_lr=1e-3,
+        gamma=0.99,
+        gae_lambda=0.95,
+        epsilon=0.15,
+        entropy_coef=0.05,
+        value_coef=0.5,
+        n_epochs=10,
+        batch_size=128,
+        seed=0
+    )
+

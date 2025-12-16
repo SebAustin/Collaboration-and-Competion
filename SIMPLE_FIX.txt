@@ -1,0 +1,48 @@
+============================================
+SIMPLE 3-STEP FIX FOR CELL 11
+============================================
+
+STEP 1: OPEN CELL 11 FOR EDITING
+- Click on Cell 11 in your Jupyter notebook
+- Press ENTER to edit it (or double-click it)
+
+STEP 2: FIND LINE 30 (it currently says):
+        lr=3e-4,
+
+STEP 3: CHANGE LINE 30 TO SAY:
+        actor_lr=3e-4,
+        critic_lr=1e-3,
+
+That's it! Then:
+- Run Cell 11 (Shift+Enter)
+- Run Cell 13 to start training
+
+============================================
+VISUAL GUIDE
+============================================
+
+BEFORE (WRONG):
+    agent = MAPPOAgent(
+        goalie_state_size=g_state_size,
+        striker_state_size=s_state_size,
+        goalie_action_size=g_action_size,
+        striker_action_size=s_action_size,
+        num_goalies=num_g_agents,
+        num_strikers=num_s_agents,
+        lr=3e-4,                    ← DELETE THIS
+        gamma=0.99,
+
+AFTER (CORRECT):
+    agent = MAPPOAgent(
+        goalie_state_size=g_state_size,
+        striker_state_size=s_state_size,
+        goalie_action_size=g_action_size,
+        striker_action_size=s_action_size,
+        num_goalies=num_g_agents,
+        num_strikers=num_s_agents,
+        actor_lr=3e-4,              ← ADD THIS
+        critic_lr=1e-3,             ← AND THIS
+        gamma=0.99,
+
+============================================
+
